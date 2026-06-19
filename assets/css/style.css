@@ -390,6 +390,87 @@ section { padding: clamp(2.6rem, 5.5vw, 4.6rem) 0; }
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem;
 }
 
+/* ---------- Animated industry value chain ---------- */
+.value-chain-section { overflow: hidden; }
+.value-chain {
+  position: relative;
+  min-height: 650px;
+  border: 1px solid rgba(79,70,229,.12);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(99,102,241,.12), transparent 26%),
+    radial-gradient(circle at 1px 1px, rgba(79,70,229,.12) 1px, transparent 0),
+    linear-gradient(145deg, #fffaf5, #fff 58%, #f7f7ff);
+  background-size: auto, 28px 28px, auto;
+  box-shadow: 0 28px 80px rgba(37,42,54,.08);
+  isolation: isolate;
+}
+.chain-lines { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+.chain-path {
+  fill:none; stroke:var(--accent, #4f46e5); stroke-width:1.4;
+  stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; opacity:.34;
+  vector-effect:non-scaling-stroke; transition:opacity .25s, stroke-width .25s;
+}
+.chain-engine {
+  position:absolute; z-index:2; left:50%; top:50%; width:min(44%,440px);
+  min-height:108px; transform:translate(-50%,-50%); display:flex;
+  flex-direction:column; justify-content:center; align-items:center; padding:22px;
+  text-align:center; color:#fff; border:1px solid rgba(255,255,255,.8);
+  border-radius:22px; background:linear-gradient(135deg,#252a36,#3f4453);
+  box-shadow:0 18px 45px rgba(37,42,54,.22), inset 0 1px rgba(255,255,255,.18);
+}
+.chain-engine span { font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; opacity:.72; }
+.chain-engine strong { margin-top:7px; font-family:Georgia,serif; font-size:clamp(1.2rem,2.1vw,1.7rem); }
+.chain-engine i { position:absolute; inset:-10px; border:1px solid rgba(99,102,241,.42); border-radius:28px; pointer-events:none; }
+.chain-grid {
+  position:absolute; inset:0; display:grid; grid-template-columns:repeat(4,1fr);
+  grid-template-rows:1fr 1fr; gap:0 24px; padding:34px 42px;
+  align-items:start; pointer-events:none;
+}
+.chain-card {
+  width:100%; min-height:154px; padding:17px; pointer-events:auto; outline:none;
+  border:1px solid rgba(37,42,54,.12); border-top:3px solid rgba(79,70,229,.42);
+  border-radius:16px; background:rgba(255,255,255,.9); box-shadow:0 8px 24px rgba(37,42,54,.08);
+  transition:transform .25s, box-shadow .25s, border-color .25s, opacity .25s;
+}
+.chain-card:nth-child(n+5) { align-self:end; }
+.chain-card:hover,.chain-card:focus-visible { transform:translateY(-5px); border-color:var(--accent,#4f46e5); box-shadow:0 16px 35px rgba(37,42,54,.14); }
+.chain-icon { width:38px; height:38px; display:grid; place-items:center; margin-bottom:10px; color:var(--accent,#4f46e5); border-radius:11px; background:rgba(99,102,241,.09); }
+.chain-icon svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.chain-card h3 { margin:0 0 6px; font-size:.94rem; line-height:1.2; }
+.chain-card p { margin:0; font-size:.76rem; line-height:1.45; color:var(--muted,#687080); }
+.value-chain:not(.chain-ready) .chain-card,
+.value-chain:not(.chain-ready) .chain-engine { opacity:0; }
+.value-chain[data-active="0"] .chain-path-0,.value-chain[data-active="1"] .chain-path-1,
+.value-chain[data-active="2"] .chain-path-2,.value-chain[data-active="3"] .chain-path-3,
+.value-chain[data-active="4"] .chain-path-4,.value-chain[data-active="5"] .chain-path-5,
+.value-chain[data-active="6"] .chain-path-6,.value-chain[data-active="7"] .chain-path-7 { opacity:.95; stroke-width:2.5; }
+
+/* Subtle brand motion: the dot breathes and the mark catches one glint. */
+.brand svg { overflow:visible; }
+.brand svg circle { transform-box:fill-box; transform-origin:center; animation:brand-dot 7s ease-in-out 1 both; }
+.brand svg rect { transform-box:fill-box; transform-origin:center; animation:brand-glint 1.2s ease-out 1 both; }
+.brand:hover svg circle,.brand:focus-visible svg circle { animation:brand-pulse .5s ease-out 1; }
+@keyframes brand-dot { 0%,12%,100%{transform:translate(0,0) scale(1)} 5%{transform:translate(1.5px,-1px) scale(1.08)} 9%{transform:translate(-1px,1px) scale(.96)} }
+@keyframes brand-glint { 0%{filter:brightness(1)} 45%{filter:brightness(1.18)} 100%{filter:brightness(1)} }
+@keyframes brand-pulse { 0%,100%{transform:scale(1)} 45%{transform:scale(1.28)} }
+
+@media (max-width: 900px) {
+  .value-chain { min-height:auto; padding:28px 18px; }
+  .chain-lines { display:none; }
+  .chain-engine { position:relative; left:auto; top:auto; width:100%; min-height:96px; transform:none; margin-bottom:18px; }
+  .chain-grid { position:relative; inset:auto; grid-template-columns:repeat(2,1fr); grid-template-rows:auto; padding:0; gap:12px; }
+  .chain-card,.chain-card:nth-child(n+5) { min-height:148px; align-self:auto; }
+}
+@media (max-width: 560px) {
+  .chain-grid { grid-template-columns:1fr; }
+  .chain-card { min-height:auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand svg circle,.brand svg rect { animation:none!important; }
+  .chain-card,.chain-engine,.chain-path { transition:none!important; opacity:1!important; transform:none; stroke-dashoffset:0!important; }
+}
+
 /* ---------- Forms (booking / login / sign-up) ---------- */
 .form-card {
   background: var(--card);
